@@ -8,7 +8,7 @@ command -v xcodebuild >/dev/null || { echo "Run this on macOS with Xcode install
 
 xcodegen generate --spec project.yml
 rm -rf build/UnsignedPayload build/unsigned-ipa
-mkdir -p build/UnsignedPayload build/unsigned-ipa
+mkdir -p build/UnsignedPayload/Payload build/unsigned-ipa
 
 xcodebuild -project CRAnalyzer.xcodeproj \
   -scheme CRAnalyzer \
@@ -25,7 +25,7 @@ if [ ! -d "$APP_PATH" ]; then
   echo "Build succeeded but CRAnalyzer.app was not found at $APP_PATH" >&2
   exit 1
 fi
-cp -R "$APP_PATH" build/UnsignedPayload/CRAnalyzer.app
+cp -R "$APP_PATH" build/UnsignedPayload/Payload/CRAnalyzer.app
 (cd build/UnsignedPayload && zip -qr ../unsigned-ipa/CRAnalyzer-unsigned.ipa Payload)
 echo "Unsigned IPA: $PROJECT_DIR/build/unsigned-ipa/CRAnalyzer-unsigned.ipa"
 echo "Sign this IPA with eSign using a certificate/profile that permits the App Group entitlement."
