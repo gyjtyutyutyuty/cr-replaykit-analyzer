@@ -29,7 +29,11 @@ jobs:
       - name: Verify Mach-O run paths
         run: |
           APP_BINARY="build/DerivedData/Build/Products/Release-iphoneos/CRAnalyzer.app/CRAnalyzer"
+          EXT_BINARY="build/DerivedData/Build/Products/Release-iphoneos/CRAnalyzer.app/PlugIns/CRAnalyzerBroadcast.appex/CRAnalyzerBroadcast"
+          echo "App executable run paths:"
           otool -l "$APP_BINARY" | grep -A2 LC_RPATH
+          echo "ReplayKit extension run paths:"
+          otool -l "$EXT_BINARY" | grep -A2 LC_RPATH
 
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
