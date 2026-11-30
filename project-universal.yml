@@ -1,0 +1,22 @@
+name: CRAnalyzer
+options:
+  bundleIdPrefix: com.jvztxn
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+targets:
+  CRAnalyzer:
+    type: application
+    platform: iOS
+    sources:
+      - path: CRAnalyzer
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jvztxn.cranalyzer
+        INFOPLIST_FILE: Configuration/CRAnalyzer-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: UNIVERSAL_SIGNING

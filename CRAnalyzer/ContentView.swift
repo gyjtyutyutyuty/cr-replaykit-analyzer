@@ -43,6 +43,11 @@ struct ContentView: View {
     private var controlCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Live capture").font(.headline)
+#if UNIVERSAL_SIGNING
+            Text("This installable build contains the app GUI only. Use the ReplayKit build with a signer that supports app extensions for live capture.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+#else
             Text("Start a broadcast and select CR Analyzer. Analysis runs from captured video; the app never reads Clash Royale memory or draws over another app.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -52,6 +57,7 @@ struct ContentView: View {
                 Text("Tap the broadcast button, then choose CR Analyzer")
                     .font(.subheadline.weight(.medium))
             }
+#endif
         }
         .padding()
         .background(.background, in: RoundedRectangle(cornerRadius: 18))

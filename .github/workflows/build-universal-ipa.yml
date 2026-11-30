@@ -1,0 +1,42 @@
+name: Build universal-signing IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-universal:
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build universal-signing IPA
+        run: ./build-universal-ipa.sh
+
+      - name: Verify no nested plugins or entitlements
+        run: |
+          APP="build/UniversalDerivedData/Build/Products/Release-iphoneos/CRAnalyzer.app"
+          test ! -d "$APP/PlugIns"
+          test ! -e "$APP/embedded.mobileprovision"
+          unzip -l build/universal-ipa/CRAnalyzer-universal.ipa
+
+      - name: Upload universal IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CRAnalyzer-universal-ipa
+          path: build/universal-ipa/CRAnalyzer-universal.ipa
+          if-no-files-found: error
+          retention-days: 14
