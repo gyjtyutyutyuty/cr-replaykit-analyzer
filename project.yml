@@ -1,0 +1,43 @@
+name: CRAnalyzer
+options:
+  bundleIdPrefix: com.jvztxn
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+    DEVELOPMENT_TEAM: ""
+targets:
+  CRAnalyzer:
+    type: application
+    platform: iOS
+    sources:
+      - path: CRAnalyzer
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jvztxn.cranalyzer
+        INFOPLIST_FILE: Configuration/CRAnalyzer-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Configuration/CRAnalyzer.entitlements
+    dependencies:
+      - target: CRAnalyzerBroadcast
+  CRAnalyzerBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CRAnalyzerBroadcast
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jvztxn.cranalyzer.broadcast
+        INFOPLIST_FILE: Configuration/CRAnalyzerBroadcast-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Configuration/CRAnalyzerBroadcast.entitlements
+        SKIP_INSTALL: YES
+    info:
+      path: Configuration/CRAnalyzerBroadcast-Info.plist
+      properties:
+        CFBundleDisplayName: CR Analyzer Broadcast
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).BroadcastUploadHandler

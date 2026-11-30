@@ -1,0 +1,16 @@
+APP TARGET
+----------
+NSCameraUsageDescription = Not required for the first milestone
+NSMicrophoneUsageDescription = CR Analyzer can optionally process game audio during ReplayKit capture.
+NSUserTrackingUsageDescription = Not required; do not add tracking.
+
+BROADCAST UPLOAD EXTENSION TARGET
+---------------------------------
+NSExtension.NSExtensionPointIdentifier = com.apple.broadcast-services-upload
+NSExtension.NSExtensionPrincipalClass = $(PRODUCT_MODULE_NAME).BroadcastUploadHandler
+
+ENTITLEMENTS FOR BOTH TARGETS
+-----------------------------
+com.apple.security.application-groups = [ group.com.jvztxn.cranalyzer ]
+
+Configured defaults: com.jvztxn.cranalyzer, com.jvztxn.cranalyzer.broadcast, and group.com.jvztxn.cranalyzer.
