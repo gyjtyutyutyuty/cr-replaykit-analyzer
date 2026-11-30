@@ -31,6 +31,7 @@ jobs:
           APP="build/UniversalDerivedData/Build/Products/Release-iphoneos/CRAnalyzer.app"
           test ! -d "$APP/PlugIns"
           test ! -e "$APP/embedded.mobileprovision"
+          otool -l "$APP/CRAnalyzer" | grep -A2 LC_RPATH
           unzip -l build/universal-ipa/CRAnalyzer-universal.ipa
 
       - name: Upload universal IPA
