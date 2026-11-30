@@ -17,7 +17,6 @@ struct ContentView: View {
             .navigationTitle("CR Analyzer")
             .background(Color(.systemGroupedBackground))
             .onAppear {
-                _ = BroadcastPickerBridge.shared
                 model.startPolling()
             }
             .onDisappear { model.stopPolling() }
@@ -47,11 +46,12 @@ struct ContentView: View {
             Text("Start a broadcast and select CR Analyzer. Analysis runs from captured video; the app never reads Clash Royale memory or draws over another app.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-            Button { model.presentBroadcastPicker() } label: {
-                Label("Start ReplayKit analysis", systemImage: "record.circle")
-                    .frame(maxWidth: .infinity)
+            HStack {
+                ReplayKitPicker()
+                    .frame(width: 44, height: 44)
+                Text("Tap the broadcast button, then choose CR Analyzer")
+                    .font(.subheadline.weight(.medium))
             }
-            .buttonStyle(.borderedProminent)
         }
         .padding()
         .background(.background, in: RoundedRectangle(cornerRadius: 18))
