@@ -25,5 +25,3 @@ targets:
           - "$(inherited)"
           - "-Wl,-headerpad,0x4000"
           - "-Wl,-headerpad_max_install_names"
-          - "-Wl,-rpath,@executable_path"
-          - "-Wl,-rpath,@executable_path/Frameworks"
