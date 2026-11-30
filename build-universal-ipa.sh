@@ -6,11 +6,11 @@ cd "$PROJECT_DIR"
 command -v xcodegen >/dev/null || { echo "Install XcodeGen: brew install xcodegen" >&2; exit 1; }
 command -v xcodebuild >/dev/null || { echo "Run this on macOS with Xcode installed." >&2; exit 1; }
 
-xcodegen generate --spec project-universal.yml --project CRAnalyzerUniversal.xcodeproj
+xcodegen generate --spec project-universal.yml
 rm -rf build/UniversalPayload build/universal-ipa build/UniversalDerivedData
 mkdir -p build/UniversalPayload/Payload build/universal-ipa
 
-xcodebuild -project CRAnalyzerUniversal.xcodeproj \
+xcodebuild -project CRAnalyzer.xcodeproj \
   -scheme CRAnalyzer \
   -configuration Release \
   -sdk iphoneos \
